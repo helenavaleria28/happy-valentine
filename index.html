@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>for you 🤍</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffe6eb, #fff5f7);
+    overflow: hidden;
+    color: #444;
+}
+
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(1.1);
+}
+
+h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    animation: float 3s ease-in-out infinite;
+}
+
+button {
+    margin: 10px;
+    padding: 12px 25px;
+    border-radius: 30px;
+    border: none;
+    background: #ff9eb5;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    background: #ff7a9e;
+}
+
+.message-box {
+    max-width: 700px;
+    background: rgba(255,255,255,0.85);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    line-height: 1.8;
+    margin: 20px;
+    text-align: center;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+/* floating hearts */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 20px;
+    animation: rise linear infinite;
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOMEPAGE -->
+<div class="page" id="home">
+    <h1>happy valentine’s day arfa 🤍</h1>
+    <p>choose your path</p>
+    <div>
+        <button onclick="goTo('compliment')">← press this</button>
+        <button onclick="goTo('letter')">press this →</button>
+    </div>
+</div>
+
+<!-- LETTER PAGE -->
+<div class="page hidden" id="letter">
+    <div class="message-box">
+        <p>
+        i’ve been thinking about today and about you, and i just realized how grateful i am to have you in my life. you have this quiet way of making things feel lighter, safer, and better without even trying. being with you feels easy, and that’s something i don’t take for granted.
+        </p>
+        <p>
+        thank you for the little things you do, the way you listen, the way you care, the way you stay. thank you for making me feel seen and appreciated in ways i didn’t even know i needed. with you, i feel comfortable being myself, and that means more to me than you probably realize.
+        </p>
+        <p>
+        valentine’s day isn’t really about the day itself for me, it’s about the person i get to think of when i hear the word love. and that person is you. i’m really happy i get to choose you, today and every other day, even when things aren’t perfect.
+        </p>
+        <p>
+        i hope you know how special you are to me, not just today, but always. happy valentine’s day 🤍
+        </p>
+    </div>
+    <button onclick="goTo('home')">back</button>
+</div>
+
+<!-- COMPLIMENT PAGE -->
+<div class="page hidden" id="compliment">
+    <h1>for you 🤍</h1>
+    <div class="message-box" id="complimentText">
+        press the button for a surprise
+    </div>
+    <button onclick="newCompliment()">❤️❤️❤️❤️</button>
+    <button onclick="goTo('home')">back</button>
+</div>
+
+<script>
+function goTo(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+    document.getElementById(page).classList.remove('hidden');
+}
+
+const compliments = [
+    "you have the kindest heart i’ve ever known.",
+    "you make ordinary days feel special.",
+    "you are my safest place.",
+    "i love you.",
+    "you’re the calm in my chaos.",
+    "you make love feel effortless.",
+    "you’re the best decision i ever made.",
+    "you’re the reason my world feels softer.",
+    "i’d choose you in every lifetime."
+];
+
+function newCompliment() {
+    const random = compliments[Math.floor(Math.random() * compliments.length)];
+    document.getElementById("complimentText").innerText = random;
+}
+
+/* floating hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerText = "🤍";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 8000);
+}
+
+setInterval(createHeart, 600);
+</script>
+
+</body>
+</html>
